@@ -1,0 +1,27 @@
+# --- Python & Environment ---
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+.venv
+env/
+
+# --- AI Specific (Local Models & Cache) ---
+.cache/
+huggingface/
+# Block local weights if you download them
+models/*.bin
+models/*.pt
+models/*.safetensors
+
+# --- Databases & Logs ---
+*.sqlite3
+*.db
+logs/
+*.log
+
+# --- OS & IDEs ---
+.DS_Store
+.vscode/
+.idea/
