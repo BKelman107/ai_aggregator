@@ -1,7 +1,15 @@
+import os
+
 from fastapi import FastAPI
 from pydantic import BaseModel
 
 from src.agents.simple_agent import SimpleAgent
+from src.config import settings
+
+# Inject keys into environment BEFORE litellm is imported
+os.environ["ANTHROPIC_API_KEY"] = settings.anthropic_api_key or ""
+
+print("DEBUG KEY:", repr(os.environ.get("ANTHROPIC_API_KEY")))
 
 app = FastAPI()
 

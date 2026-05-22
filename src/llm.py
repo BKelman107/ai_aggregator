@@ -1,5 +1,7 @@
 from litellm import completion
 
+from src.config import settings
+
 
 class LLMGateway:
     """Unified interface to all LLM providers."""
@@ -14,6 +16,7 @@ class LLMGateway:
             model=model,
             messages=messages,
             temperature=temperature,
+            api_key=settings.anthropic_api_key,
         )
 
         return str(response["choices"][0]["message"]["content"])
